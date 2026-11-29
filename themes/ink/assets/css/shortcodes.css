@@ -202,13 +202,10 @@
   margin: 0 0 16px;
 }
 
-/* 视频用网格：播放器宽度一致，方便点 */
+/* 视频同样走多列：竖屏和横屏混排时不至于互相撑出大块空白 */
 .media-grid--video {
-  columns: auto;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 14px;
-  align-items: start;
+  columns: 2;
+  column-gap: 14px;
 }
 
 .media-grid img,
@@ -228,11 +225,9 @@
   color: var(--ink-meta);
 }
 
-.media-grid--video video { max-height: 420px; }
-
 @media (max-width: 720px) {
-  .media-grid { columns: 1; }
-  .media-grid--video { grid-template-columns: 1fr; gap: 12px; }
+  .media-grid,
+  .media-grid--video { columns: 1; }
 }
 
 /* ── archify iframe ───────────────────────────────────── */

@@ -188,23 +188,23 @@ description: "2025 年 12 月，六个人的队、一辆不到 30 厘米的小�
 六个阶段拼在一起，能看出方案换了几轮：
 
 <div class="media-grid">
-  <figure><img src="/blog/robobraver-robot-car/photos/p03-foam-prototype.jpg" alt="最早的原型：泡沫/纸板车身，黄轮、绿色电调板、蓝色模块，杜邦线全露在外面" loading="lazy"><figcaption>最早的原型：泡沫/纸板车身，黄轮、绿色电调板、蓝色模块，杜邦线全露在外面</figcaption></figure>
-  <figure><img src="/blog/robobraver-robot-car/photos/p04-mecanum-wood.jpg" alt="麦轮时期的车：木质激光切割车体 + 四个黑色麦克纳姆轮" loading="lazy"><figcaption>麦轮时期的车：木质激光切割车体 + 四个黑色麦克纳姆轮</figcaption></figure>
-  <figure><img src="/blog/robobraver-robot-car/photos/p10-joystick.jpg" alt="CAR1.x 阶段的控制端：木质镂空底盘上挂着黑色双轴摇杆" loading="lazy"><figcaption>CAR1.x 阶段的控制端：木质镂空底盘上挂着黑色双轴摇杆</figcaption></figure>
-  <figure><img src="/blog/robobraver-robot-car/photos/p09-final-chassis.jpg" alt="最终形态：白色亚克力底盘、四个黄轮、蓝色电池组、绿色 PCB、红色拨动开关" loading="lazy"><figcaption>最终形态：白色亚克力底盘、四个黄轮、蓝色电池组、绿色 PCB、红色拨动开关</figcaption></figure>
-  <figure><img src="/blog/robobraver-robot-car/photos/p08-led-strip.jpg" alt="车头四颗蓝色 LED 灯条点亮，这是规则要求「有视觉就要有固定小灯」的落实" loading="lazy"><figcaption>车头四颗蓝色 LED 灯条点亮，这是规则要求「有视觉就要有固定小灯」的落实</figcaption></figure>
-  <figure><img src="/blog/robobraver-robot-car/photos/p11-taped-body.jpg" alt="比赛当天临时改的：车身缠满黑白胶带——纯白车体在摄像头里跟白底场地分不开" loading="lazy"><figcaption>比赛当天临时改的：车身缠满黑白胶带——纯白车体在摄像头里跟白底场地分不开</figcaption></figure>
+  <figure><img width="1600" height="1200" src="/blog/robobraver-robot-car/photos/p03-foam-prototype.jpg" alt="最早的原型：泡沫/纸板车身，黄轮、绿色电调板、蓝色模块，杜邦线全露在外面" loading="lazy"><figcaption>最早的原型：泡沫/纸板车身，黄轮、绿色电调板、蓝色模块，杜邦线全露在外面</figcaption></figure>
+  <figure><img width="1600" height="1200" src="/blog/robobraver-robot-car/photos/p04-mecanum-wood.jpg" alt="麦轮时期的车：木质激光切割车体 + 四个黑色麦克纳姆轮" loading="lazy"><figcaption>麦轮时期的车：木质激光切割车体 + 四个黑色麦克纳姆轮</figcaption></figure>
+  <figure><img width="1600" height="1200" src="/blog/robobraver-robot-car/photos/p10-joystick.jpg" alt="CAR1.x 阶段的控制端：木质镂空底盘上挂着黑色双轴摇杆" loading="lazy"><figcaption>CAR1.x 阶段的控制端：木质镂空底盘上挂着黑色双轴摇杆</figcaption></figure>
+  <figure><img width="1200" height="1600" src="/blog/robobraver-robot-car/photos/p09-final-chassis.jpg" alt="最终形态：白色亚克力底盘、四个黄轮、蓝色电池组、绿色 PCB、红色拨动开关" loading="lazy"><figcaption>最终形态：白色亚克力底盘、四个黄轮、蓝色电池组、绿色 PCB、红色拨动开关</figcaption></figure>
+  <figure><img width="1200" height="1600" src="/blog/robobraver-robot-car/photos/p08-led-strip.jpg" alt="车头四颗蓝色 LED 灯条点亮，这是规则要求「有视觉就要有固定小灯」的落实" loading="lazy"><figcaption>车头四颗蓝色 LED 灯条点亮，这是规则要求「有视觉就要有固定小灯」的落实</figcaption></figure>
+  <figure><img width="1200" height="1600" src="/blog/robobraver-robot-car/photos/p11-taped-body.jpg" alt="比赛当天临时改的：车身缠满黑白胶带——纯白车体在摄像头里跟白底场地分不开" loading="lazy"><figcaption>比赛当天临时改的：车身缠满黑白胶带——纯白车体在摄像头里跟白底场地分不开</figcaption></figure>
 </div>
 
 ### 调试与比赛日
 
 <div class="media-grid">
-  <figure><img src="/blog/robobraver-robot-car/photos/p06-arena-balls.jpg" alt="比赛场地：木板围出的赛道、黑色引导线、地上散着绿色弹丸" loading="lazy"><figcaption>比赛场地：木板围出的赛道、黑色引导线、地上散着绿色弹丸</figcaption></figure>
-  <figure><img src="/blog/robobraver-robot-car/photos/p12-console.jpg" alt="站在车边用手机遥控" loading="lazy"><figcaption>站在车边用手机遥控。车尾那个白色网筐就是存弹丸的容器</figcaption></figure>
-  <figure><img src="/blog/robobraver-robot-car/photos/p01-lab-debug.jpg" alt="赛前调试：车放在实验台的台面上，旁边摊着图纸" loading="lazy"><figcaption>赛前调试：车放在实验台的台面上，旁边摊着图纸</figcaption></figure>
-  <figure><img src="/blog/robobraver-robot-car/photos/p02-team-cad.jpg" alt="备赛期：笔记本上开着三维模型，结构组正在对图纸" loading="lazy"><figcaption>备赛期：笔记本上开着三维模型，结构组正在对图纸</figcaption></figure>
-  <figure><img src="/blog/robobraver-robot-car/photos/p05-glue-gun.jpg" alt="几个人围着桌子联调，笔记本上开着代码" loading="lazy"><figcaption>几个人围着桌子联调，笔记本上开着代码</figcaption></figure>
-  <figure><img src="/blog/robobraver-robot-car/photos/p07-solder-motor.jpg" alt="给 TT 减速电机焊线" loading="lazy"><figcaption>给 TT 减速电机焊线</figcaption></figure>
+  <figure><img width="1200" height="1600" src="/blog/robobraver-robot-car/photos/p06-arena-balls.jpg" alt="比赛场地：木板围出的赛道、黑色引导线、地上散着绿色弹丸。车前那个白色网筐就是存弹丸的容器" loading="lazy"><figcaption>比赛场地：木板围出的赛道、黑色引导线、地上散着绿色弹丸。车前那个白色网筐就是存弹丸的容器</figcaption></figure>
+  <figure><img width="1200" height="1600" src="/blog/robobraver-robot-car/photos/p12-console.jpg" alt="站在车边用手机遥控" loading="lazy"><figcaption>站在车边用手机遥控</figcaption></figure>
+  <figure><img width="1600" height="1200" src="/blog/robobraver-robot-car/photos/p01-lab-debug.jpg" alt="赛前调试：车放在实验台的台面上，旁边摊着图纸" loading="lazy"><figcaption>赛前调试：车放在实验台的台面上，旁边摊着图纸</figcaption></figure>
+  <figure><img width="1200" height="1600" src="/blog/robobraver-robot-car/photos/p02-team-cad.jpg" alt="备赛期：笔记本上开着三维模型，结构组正在对图纸" loading="lazy"><figcaption>备赛期：笔记本上开着三维模型，结构组正在对图纸</figcaption></figure>
+  <figure><img width="1600" height="1200" src="/blog/robobraver-robot-car/photos/p05-glue-gun.jpg" alt="几个人围着桌子联调，笔记本上开着代码" loading="lazy"><figcaption>几个人围着桌子联调，笔记本上开着代码</figcaption></figure>
+  <figure><img width="1200" height="1600" src="/blog/robobraver-robot-car/photos/p07-solder-motor.jpg" alt="给 TT 减速电机焊线" loading="lazy"><figcaption>给 TT 减速电机焊线</figcaption></figure>
 </div>
 
 ### 动起来的
