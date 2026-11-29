@@ -201,9 +201,9 @@ description: "2025 年 12 月，六个人的队、一辆不到 30 厘米的小�
 <div class="media-grid">
   <figure><img src="/blog/robobraver-robot-car/photos/p06-arena-balls.jpg" alt="比赛场地：木板围出的赛道、黑色引导线、地上散着绿色弹丸" loading="lazy"><figcaption>比赛场地：木板围出的赛道、黑色引导线、地上散着绿色弹丸</figcaption></figure>
   <figure><img src="/blog/robobraver-robot-car/photos/p12-console.jpg" alt="站在车边用手机遥控" loading="lazy"><figcaption>站在车边用手机遥控。车尾那个白色网筐就是存弹丸的容器</figcaption></figure>
-  <figure><img src="/blog/robobraver-robot-car/photos/p01-lab-debug.jpg" alt="赛前调试：车放桌上，几个人围着看串口输出" loading="lazy"><figcaption>赛前调试：车放桌上，几个人围着看串口输出</figcaption></figure>
+  <figure><img src="/blog/robobraver-robot-car/photos/p01-lab-debug.jpg" alt="赛前调试：车放在实验台的台面上，旁边摊着图纸" loading="lazy"><figcaption>赛前调试：车放在实验台的台面上，旁边摊着图纸</figcaption></figure>
   <figure><img src="/blog/robobraver-robot-car/photos/p02-team-cad.jpg" alt="备赛期：笔记本上开着三维模型，结构组正在对图纸" loading="lazy"><figcaption>备赛期：笔记本上开着三维模型，结构组正在对图纸</figcaption></figure>
-  <figure><img src="/blog/robobraver-robot-car/photos/p05-glue-gun.jpg" alt="热熔胶枪装配现场，桌上散着电烙铁和杜邦线" loading="lazy"><figcaption>热熔胶枪装配现场，桌上散着电烙铁和杜邦线</figcaption></figure>
+  <figure><img src="/blog/robobraver-robot-car/photos/p05-glue-gun.jpg" alt="几个人围着桌子联调，笔记本上开着代码" loading="lazy"><figcaption>几个人围着桌子联调，笔记本上开着代码</figcaption></figure>
   <figure><img src="/blog/robobraver-robot-car/photos/p07-solder-motor.jpg" alt="给 TT 减速电机焊线" loading="lazy"><figcaption>给 TT 减速电机焊线</figcaption></figure>
 </div>
 
