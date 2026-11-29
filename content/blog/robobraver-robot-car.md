@@ -179,7 +179,58 @@ description: "2025 年 12 月，六个人的队、一辆不到 30 厘米的小�
 
 这就是比赛。不是算法崩了，不是现场没电，是一个方向反了的接线——装配的时候没人在那个环节停下来确认一下，代码也不会因为你装反就报警，它只会按你给的方向电平尽职地转。
 
-## 七、复盘：规则要求的，我们落实了多少
+## 七、现场
+
+下面这些东西当时只存在我电脑的一个文件夹里，今年十月才打包成一个 332 MB 的归档。照片 12 张、视频 14 段，手机拍的，没修过，画面里有队友出镜也没打码。
+
+### 车在变
+
+六个阶段拼在一起，能看出方案换了几轮：
+
+<div class="media-grid">
+  <figure><img src="/blog/robobraver-robot-car/photos/p03-foam-prototype.jpg" alt="最早的原型：泡沫/纸板车身，黄轮、绿色电调板、蓝色模块，杜邦线全露在外面" loading="lazy"><figcaption>最早的原型：泡沫/纸板车身，黄轮、绿色电调板、蓝色模块，杜邦线全露在外面</figcaption></figure>
+  <figure><img src="/blog/robobraver-robot-car/photos/p04-mecanum-wood.jpg" alt="麦轮时期的车：木质激光切割车体 + 四个黑色麦克纳姆轮" loading="lazy"><figcaption>麦轮时期的车：木质激光切割车体 + 四个黑色麦克纳姆轮</figcaption></figure>
+  <figure><img src="/blog/robobraver-robot-car/photos/p10-joystick.jpg" alt="CAR1.x 阶段的控制端：木质镂空底盘上挂着黑色双轴摇杆" loading="lazy"><figcaption>CAR1.x 阶段的控制端：木质镂空底盘上挂着黑色双轴摇杆</figcaption></figure>
+  <figure><img src="/blog/robobraver-robot-car/photos/p09-final-chassis.jpg" alt="最终形态：白色亚克力底盘、四个黄轮、蓝色电池组、绿色 PCB、红色拨动开关" loading="lazy"><figcaption>最终形态：白色亚克力底盘、四个黄轮、蓝色电池组、绿色 PCB、红色拨动开关</figcaption></figure>
+  <figure><img src="/blog/robobraver-robot-car/photos/p08-led-strip.jpg" alt="车头四颗蓝色 LED 灯条点亮，这是规则要求「有视觉就要有固定小灯」的落实" loading="lazy"><figcaption>车头四颗蓝色 LED 灯条点亮，这是规则要求「有视觉就要有固定小灯」的落实</figcaption></figure>
+  <figure><img src="/blog/robobraver-robot-car/photos/p11-taped-body.jpg" alt="比赛当天临时改的：车身缠满黑白胶带——纯白车体在摄像头里跟白底场地分不开" loading="lazy"><figcaption>比赛当天临时改的：车身缠满黑白胶带——纯白车体在摄像头里跟白底场地分不开</figcaption></figure>
+</div>
+
+### 调试与比赛日
+
+<div class="media-grid">
+  <figure><img src="/blog/robobraver-robot-car/photos/p06-arena-balls.jpg" alt="比赛场地：木板围出的赛道、黑色引导线、地上散着绿色弹丸" loading="lazy"><figcaption>比赛场地：木板围出的赛道、黑色引导线、地上散着绿色弹丸</figcaption></figure>
+  <figure><img src="/blog/robobraver-robot-car/photos/p12-console.jpg" alt="站在车边用手机遥控" loading="lazy"><figcaption>站在车边用手机遥控。车尾那个白色网筐就是存弹丸的容器</figcaption></figure>
+  <figure><img src="/blog/robobraver-robot-car/photos/p01-lab-debug.jpg" alt="赛前调试：车放桌上，几个人围着看串口输出" loading="lazy"><figcaption>赛前调试：车放桌上，几个人围着看串口输出</figcaption></figure>
+  <figure><img src="/blog/robobraver-robot-car/photos/p02-team-cad.jpg" alt="备赛期：笔记本上开着三维模型，结构组正在对图纸" loading="lazy"><figcaption>备赛期：笔记本上开着三维模型，结构组正在对图纸</figcaption></figure>
+  <figure><img src="/blog/robobraver-robot-car/photos/p05-glue-gun.jpg" alt="热熔胶枪装配现场，桌上散着电烙铁和杜邦线" loading="lazy"><figcaption>热熔胶枪装配现场，桌上散着电烙铁和杜邦线</figcaption></figure>
+  <figure><img src="/blog/robobraver-robot-car/photos/p07-solder-motor.jpg" alt="给 TT 减速电机焊线" loading="lazy"><figcaption>给 TT 减速电机焊线</figcaption></figure>
+</div>
+
+### 动起来的
+
+十四段，从跑线到焊接到装车。想看参数是怎么试出来的，前两段就够了——一段是俯视跑线，一段是在白纸上手画黑线做标定。
+
+<div class="media-grid media-grid--video">
+  <figure><video controls preload="metadata" poster="/blog/robobraver-robot-car/videos/v02-top-view.jpg"><source src="/blog/robobraver-robot-car/videos/v02-top-view.mp4" type="video/mp4"></video><figcaption>俯视视角跑线，看到的就是四路灰度在追那条黑线（16.8 秒）</figcaption></figure>
+  <figure><video controls preload="metadata" poster="/blog/robobraver-robot-car/videos/v03-calibration.jpg"><source src="/blog/robobraver-robot-car/videos/v03-calibration.mp4" type="video/mp4"></video><figcaption>白纸上手绘黑线做循迹标定——参数就是这么试出来的（15.0 秒）</figcaption></figure>
+  <figure><video controls preload="metadata" poster="/blog/robobraver-robot-car/videos/v07-crossing.jpg"><source src="/blog/robobraver-robot-car/videos/v07-crossing.mp4" type="video/mp4"></video><figcaption>瓷砖地上沿黑色胶带过十字路口（10.7 秒）</figcaption></figure>
+  <figure><video controls preload="metadata" poster="/blog/robobraver-robot-car/videos/v05-assembly.jpg"><source src="/blog/robobraver-robot-car/videos/v05-assembly.mp4" type="video/mp4"></video><figcaption>两个人用热熔胶枪装车（13.6 秒）</figcaption></figure>
+  <figure><video controls preload="metadata" poster="/blog/robobraver-robot-car/videos/v11-parts.jpg"><source src="/blog/robobraver-robot-car/videos/v11-parts.mp4" type="video/mp4"></video><figcaption>底盘散件：黄色 TT 电机、轮子、铜柱、螺丝（6.8 秒）</figcaption></figure>
+  <figure><video controls preload="metadata" poster="/blog/robobraver-robot-car/videos/v08-soldering.jpg"><source src="/blog/robobraver-robot-car/videos/v08-soldering.mp4" type="video/mp4"></video><figcaption>焊接前的手持特写（9.9 秒）</figcaption></figure>
+  <figure><video controls preload="metadata" poster="/blog/robobraver-robot-car/videos/v12-multimeter.jpg"><source src="/blog/robobraver-robot-car/videos/v12-multimeter.mp4" type="video/mp4"></video><figcaption>万用表量元件（4.3 秒）</figcaption></figure>
+  <figure><video controls preload="metadata" poster="/blog/robobraver-robot-car/videos/v10-wiring.jpg"><source src="/blog/robobraver-robot-car/videos/v10-wiring.mp4" type="video/mp4"></video><figcaption>接线最乱的时候（9.6 秒）</figcaption></figure>
+  <figure><video controls preload="metadata" poster="/blog/robobraver-robot-car/videos/v06-led-on.jpg"><source src="/blog/robobraver-robot-car/videos/v06-led-on.mp4" type="video/mp4"></video><figcaption>通电亮灯，红绿 LED 和车头灯条（12.6 秒）</figcaption></figure>
+  <figure><video controls preload="metadata" poster="/blog/robobraver-robot-car/videos/v04-vision.jpg"><source src="/blog/robobraver-robot-car/videos/v04-vision.mp4" type="video/mp4"></video><figcaption>视觉组联调摄像头模块（15.0 秒）</figcaption></figure>
+  <figure><video controls preload="metadata" poster="/blog/robobraver-robot-car/videos/v01-jumper-car.jpg"><source src="/blog/robobraver-robot-car/videos/v01-jumper-car.mp4" type="video/mp4"></video><figcaption>手持满身跳线的自制小车（最长一段）（20.7 秒）</figcaption></figure>
+  <figure><video controls preload="metadata" poster="/blog/robobraver-robot-car/videos/v09-discussion.jpg"><source src="/blog/robobraver-robot-car/videos/v09-discussion.mp4" type="video/mp4"></video><figcaption>指着用胶带固定的车讨论方案（9.7 秒）</figcaption></figure>
+  <figure><video controls preload="metadata" poster="/blog/robobraver-robot-car/videos/v13-explain.jpg"><source src="/blog/robobraver-robot-car/videos/v13-explain.mp4" type="video/mp4"></video><figcaption>有人指着小车零件讲解（3.0 秒）</figcaption></figure>
+  <figure><video controls preload="metadata" poster="/blog/robobraver-robot-car/videos/v14-lab.jpg"><source src="/blog/robobraver-robot-car/videos/v14-lab.mp4" type="video/mp4"></video><figcaption>实验室日常花絮（2.5 秒）</figcaption></figure>
+</div>
+
+> 视频已转成 H.264（原片是 HEVC，很多浏览器直接放不了），码率压到手机能直接看。原片 332 MB 全量归档在服务器上，不在这个仓库里。
+
+## 八、复盘：规则要求的，我们落实了多少
 
 | 规则要求 | 我们的落实 | 证据 |
 |---|---|---|
@@ -222,7 +273,7 @@ case CMD_TT_MOTOR_ON:
 
 当时根本没意识到这是一个漏洞。是赛后复盘、把代码和规则一条条对着看的时候才发现的，写下来记在这。
 
-## 八、还没修好的
+## 九、还没修好的
 
 - **互锁仍然没加。** 归档里那份 866 行的参赛固件就是原样，我没有回头补那两行——留着它当一个具体的物证，比改了更记得住。
 - **电机装反没有任何防错。** 机械上没做不对称的接插件，电气上没有方向自检，代码里也没有上电自测。三轮比赛的最后一次机会，输在一个人人都能做对的环节上。
@@ -230,7 +281,7 @@ case CMD_TT_MOTOR_ON:
 - **电路组那一堆增益凭证是零。** 规则里自研最小系统、PCB、驱动、降压模块每一项都能叠加加分，我们实际做了板子，但图纸和过程的凭证没留下。
 - **视觉组只到车头小灯。** 装甲板识别写了代码，没到能联动扫弹的程度。
 
-## 九、小结
+## 十、小结
 
 866 行代码里，真正决定成绩的其实是几十个数字——微调 190、冲坡 600 跑 8 秒、硬弯 180 加 300 ms 延时。这些数字没有一个是推导出来的，全是在地板上、瓷砖上、白纸画的线上试出来的。
 

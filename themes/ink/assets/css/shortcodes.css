@@ -188,6 +188,53 @@
 
 .mc-btn-ghost:hover { border-color: var(--stone-blue); color: var(--stone-blue); }
 
+/* ── 文章内媒材网格（照片 / 视频） ───────────────────── */
+
+/* 照片用多列流式排布：横竖混排时不会留大块空白 */
+.media-grid {
+  columns: 2;
+  column-gap: 14px;
+  margin: 1.8em 0;
+}
+
+.media-grid figure {
+  break-inside: avoid;
+  margin: 0 0 16px;
+}
+
+/* 视频用网格：播放器宽度一致，方便点 */
+.media-grid--video {
+  columns: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 14px;
+  align-items: start;
+}
+
+.media-grid img,
+.media-grid video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+}
+
+.media-grid figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-meta);
+}
+
+.media-grid--video video { max-height: 420px; }
+
+@media (max-width: 720px) {
+  .media-grid { columns: 1; }
+  .media-grid--video { grid-template-columns: 1fr; gap: 12px; }
+}
+
 /* ── archify iframe ───────────────────────────────────── */
 
 /* 基础规则：figure 默认有 UA 的 1em 40px 边距，不清掉会顶出正文栏 */
