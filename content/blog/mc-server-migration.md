@@ -8,13 +8,15 @@ categories: ["个人项目"]
 
 ## 背景
 
-我的 MC 服务器（1.20.1 Fabric，机械动力全家桶）一直跑在山东枣庄的 NAT 机上：4 核 15G，但它是 NAT 内网，所有公网访问全靠 frp 隧道转发，而且这台机器即将废弃。
+我的 MC 服（1.20.1 Fabric，机械动力全家桶）之前一直扔在山东枣庄的一台 NAT 机上跑。配置是 4 核 15G，但因为是 NAT 内网，走公网访问全得死磕 frp 隧道转发。最要命的是，这台机器马上要废弃了。
 
-8 月 10 日到 12 日，我把它整体迁移到了一台 VMware 虚拟机（Debian 13，4 核 / 12G 内存 / 75G SSD），顺带把管理面板、QQ 机器人、监控体系全部重建了一遍。
+8 月 10 日到 12 日这几天，我把它整体迁到了一台 VMware 虚拟机里（系统 Debian 13，规格切成了 4 核 / 12G 内存 / 75G SSD）。既然搬了，顺手把管理面板、QQ 机器人和监控体系全部推倒重建了一遍。
 
-这篇记录一下迁移过程中踩的坑和最终架构。
+写这篇记录一下迁移里踩过的坑，以及最终搞出来的架构。
 
 ## 时间线
+
+先拉个流水账：
 
 | 时间 | 事件 |
 |------|------|
@@ -26,6 +28,8 @@ categories: ["个人项目"]
 
 ## 架构最终形态
 
+折腾到最后，整套拓扑差不多是这个样子：
+
 ```
 玩家 ──→ hkmc.ydj001.xyz (SRV → hk.ydj001.xyz:25565) ──→ 香港 frps ──→ 2号机 VM ──→ MC 服 (Docker)
 玩家 ──→ hj.wwszxc.tax:31552 (frp 直连，无 SRV) ──→ 2号机 VM（备用入口）
@@ -34,13 +38,13 @@ categories: ["个人项目"]
 浏览器 ──→ mcsm.ydj001.xyz ──→ 香港 nginx ──→ frp ──→ MCSM 面板
 ```
 
-> 注：上面链路图里的 SRV/入口信息已按 2026-08-12 实际 DNS 查询修正——SRV 记录只有 `hkmc.ydj001.xyz` 有（指向 `hk.ydj001.xyz:25565`），`mc.ydj001.xyz` 只是 Cloudflare 代理域名，玩家直连不了。
+这里提一嘴，免得以后自己回头看犯迷糊：上面链路里的 SRV 和入口是按 2026-08-12 实际 DNS 查询改过来的。SRV 记录其实只有 `hkmc.ydj001.xyz` 有（指向 `hk.ydj001.xyz:25565`）；至于 `mc.ydj001.xyz`，只是套了 Cloudflare 代理的域名，玩家拿客户端直连根本进不来。
 
 实际入口架构（DNS + 连通性实测）：
 
 {{< figure src="srv-arch.png" alt="MC 服务器玩家入口架构图" caption="MC 服务器玩家入口架构（2026-08-12 实测）" >}}
 
-迁移后 2 号机（VM）上跑的东西：
+搬家收尾后，2 号机（VM）本地跑着的东西全堆在这儿了：
 
 | 服务 | 容器/进程 | 端口 |
 |------|-----------|------|
@@ -56,36 +60,37 @@ categories: ["个人项目"]
 
 ### 1. MCSM v10 不是 v9，API 完全不一样
 
-网上搜到的 MCSM 教程全是 v9 的，v10 的路由、鉴权方式全变了：
+网上搜出来全是 v9 的老教程。到了 v10，路由跟鉴权全被推倒重写了：
 
-- API key 的 header 是 `x-request-api-key`（不是 `x-api-key`）
-- 发命令走 `/api/protected_instance/command`（不是 `/api/instance/command`，那是 404）
-- 批量启停用 `/api/instance/multi_open` / `multi_stop`
-- daemon 端口 24444 只有 WebSocket，HTTP 全是 404
+API key 的 header 变成了 `x-request-api-key`，不是以前的 `x-api-key`；想发控制台命令，必须调 `/api/protected_instance/command`，如果还打 `/api/instance/command` 直接甩你一个 404；批量启停对应的是 `/api/instance/multi_open` 和 `multi_stop`；还有 daemon 的 24444 端口，上面只有 WebSocket，发 HTTP 请求全是 404。
 
-**最坑的是误导性报错**：面板报"令牌验证失败/权限不足"，实际根因是香港机 nginx 反代端口写错（7344 vs 7244），web 连不上 daemon。排查方向差点被带偏。
+最恶心的是它的报错机制。面板界面弹了个“令牌验证失败/权限不足”，我顺着权限查了半天，结果压根不是鉴权的问题——单纯是香港机 nginx 反代端口把 7244 手抖写成了 7344，web 端根本连不上 daemon。报错信息完全在瞎指路。
 
 ### 2. Dynmap 头像永远加载不出来
 
-排查发现 `skin-url` 配置指向 `http://skins.minecraft.net/...`——Mojang 多年前就关闭了这个服务。
+看配置才发现 `skin-url` 默认还指着 `http://skins.minecraft.net/...`，Mojang 多年前就彻底关停这个地址了。
 
-修复：改成 `https://minotar.net/skin/%player%`（按玩家名查皮肤）。注意 Dynmap **没有 reload 命令**，改配置必须重启服务器。
+改成 `https://minotar.net/skin/%player%` 走玩家名查皮肤就能好。另外 Dynmap 没有 reload 命令，改完只能重启整个服务器。
 
 ### 3. LLBot 硬重启后掉登录
 
-QQ 协议端的通病：VM 硬重启 = 进程被强杀，腾讯服务端判定 session 异常下线 → 强制重新扫码。NapCat / Lagrange / LLBot 全都这样，**无解**，只能靠优雅停止容器 + 自愈脚本检测报警。
+QQ 协议端全这德行。VM 只要硬重启，进程被强杀，腾讯服务端直接把 session 判成异常下线，接着就得重新扫码。不管是 NapCat、Lagrange 还是 LLBot 都逃不掉，真没法根治。眼下只能保证关机前优雅停止容器，再挂个自愈脚本监控报警。
 
 ### 4. MCSM 停止后不能立刻启动
 
-`multi_stop` 返回后立刻 `multi_open` 会报「实例未处于关闭状态」——必须等进程完全退出（status 变成 0/1）再启动。
+调用 `multi_stop` 接口，它返回成功不代表服务已经关干净了。如果紧跟着调 `multi_open`，面板会直接报「实例未处于关闭状态」。中间必须轮询等待，确认进程完全退出、status 变成 0/1 之后才能再起。
 
 ### 5. easybot 是"裸容器"
 
-自愈测试时发现 easybot 容器没有 compose 标签，`docker compose up` 报容器名冲突——它不在 compose 管理内，真挂了 compose 拉不起来。修复：补全 compose 的 volumes（实际容器有 5 个挂载点，compose 只定义了 2 个，直接重建会丢数据库）→ 删容器 → compose 重建。
+做自愈测试时执行 `docker compose up`，居然报了容器名冲突。翻出来看才发现 easybot 身上根本没有 compose 标签，是个裸跑的容器，不在编排管理里，哪天真挂了 compose 根本拽不起来它。
+
+而且不能直接删。进容器看了一眼，实际挂载点有 5 个，但我这边的 compose 文件里只写了 2 个。要是头铁直接重建，数据库当场就没了。只能先把 compose 里的 volumes 补齐，删掉老容器，再用 compose 重新起一遍。
 
 ## 自动化：硬重启后全自动恢复
 
-这次迁移最有价值的产出是一个 **systemd 自愈服务**（`mc-selfheal.service`）：
+这次迁移下来，最有价值的产出就是这个 **systemd 自愈服务**（`mc-selfheal.service`）。
+
+核心逻辑全写进脚本，开机直接自动执行：
 
 ```bash
 # /usr/local/bin/mc-selfheal.sh（开机自动执行）
@@ -98,7 +103,7 @@ QQ 协议端的通病：VM 硬重启 = 进程被强杀，腾讯服务端判定 s
 # 7. 检查 LLBot 登录态（milky API OK = 正常）
 ```
 
-日志在 `/var/log/mc-selfheal.log`。实测 3 次运行全绿，输出：
+日志打在 `/var/log/mc-selfheal.log`。实测了 3 次，运行全绿：
 
 ```
 compose 拉起: /opt/bot
@@ -108,19 +113,23 @@ MC 实例运行中 (status=3)
 LLBot 登录态正常 (milky API OK)
 ```
 
-这样 VM 再怎么硬重启，MC 服 + 面板 + 机器人 5 分钟内自动全恢复，不用半夜爬起来手动开服。
+弄完这个，VM 就算哪天真硬重启了也不慌，MC 服 + 面板 + 机器人 5 分钟内自己全拉回来，我也省得半夜爬起来手动开服。
 
 ## 监控体系
 
-- **spark**：MC 服性能监测（TPS / 内存 / 卡顿定位），崩服前就能看到趋势
-- **crash-reports/**：Fabric 自动生成的崩溃报告，历史 7 份崩溃 = 5 次实体区块迭代 bug（假人触发）+ 2 次 tick 卡死（迁移期 IO）
-- **Dynmap**：网页实时地图 map.ydj001.xyz，Let's Encrypt 正式证书，玩家头像已修复
+日常看服性能主要靠 spark，TPS、内存还有卡顿定位全指望它，真要崩服之前基本都能提前看到趋势。
+
+真躺了就只能去翻 Fabric 自动生成的 `crash-reports/`。看了一眼历史一共 7 份崩溃报告：5 次是假人触发的实体区块迭代 bug，剩下 2 次全是迁移期 IO 搞出来的 tick 卡死。
+
+网页实时地图挂的是 Dynmap（map.ydj001.xyz），配了 Let's Encrypt 正式证书，之前坏掉的玩家头像也顺手修完了。
 
 ## 经验总结
 
-1. **迁移的核心不是"搬数据"，是"重建可维护性"**——数据 tar 一下就能搬，但 API 鉴权、compose 归属、自愈脚本这些才是长期价值
-2. **误导性报错要先怀疑链路**——面板说"令牌失败"，先查 nginx 端口、frp 隧道，别一头扎进鉴权代码
-3. **删容器前先核对 compose 与实际配置**——volumes、网络、env 差一个都可能丢数据
-4. **QQ 协议端要接受"硬重启掉登录"**——能优雅停就优雅停，不能就做好检测报警
+折腾完回头看：
+
+1. 迁移的核心从来不是“搬数据”，而是“重建可维护性”。数据拿 tar 随手打包一下就能搬，但 API 鉴权、compose 归属、自愈脚本这些理顺了才是长期价值。
+2. 遇到误导性报错先查链路。比如面板弹个“令牌失败”，先去看 nginx 端口、frp 隧道通不通，别一头扎进鉴权代码里。
+3. 删容器前必须核对 compose 与实际配置。volumes、网络、env 哪怕差了一个，数据可能当场就没了。
+4. 对 QQ 协议端要认命，接受它“硬重启掉登录”。能优雅停就优雅停，不能就做好检测报警。
 
 服务器迁移至此告一段落。MC 服、面板、机器人、监控、自愈，全部就位。
