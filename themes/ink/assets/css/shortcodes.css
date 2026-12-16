@@ -355,3 +355,62 @@
   color: var(--ink-4);
   margin: 1.5em 0;
 }
+
+/* ── B 站视频嵌入（bili shortcode） ───────────────────── */
+
+.bili-embed {
+  margin: 1.8em 0;
+}
+
+.bili-embed-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #000;
+}
+
+.bili-embed-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.bili-embed figcaption {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-meta);
+}
+
+/* 正文内嵌单张截图；竖屏截图加 --slim / --meme 限宽居中 */
+.shot-figure {
+  margin: 1.7em 0;
+}
+
+.shot-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+}
+
+.shot-figure figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-meta);
+}
+
+.shot-figure--slim,
+.shot-figure--meme {
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
