@@ -49,6 +49,11 @@ description: "这几天全网最疯的 AI 编程直播：一个不会写代码�
 
 看完这张表，我脑子里已经自带他拍桌子的环绕立体声了。
 
+<figure class="shot-figure shot-figure--meme">
+  <img width="986" height="986" src="/blog/xqc-rage-coding/meme-swarm.jpg" alt="xQc 红眼怒吼：SWARM IT" loading="lazy">
+  <figcaption>SWARM IT。（网友梗图）</figcaption>
+</figure>
+
 他对人机分工的理解简直朴素得可怕，原话是这么说的：
 
 > "Stop thinking and start doing, man. You need to execute the code. That's your job. My job is to write slop prompt."
