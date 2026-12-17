@@ -392,7 +392,8 @@
   margin: 1.7em 0;
 }
 
-.shot-figure img {
+.shot-figure img,
+.shot-figure video {
   display: block;
   width: 100%;
   height: auto;
@@ -413,4 +414,40 @@
   max-width: 320px;
   margin-left: auto;
   margin-right: auto;
+}
+
+/* 开头博主介绍 / 防伪认证小卡片 */
+.author-verify {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 1.2em 0 2em;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper-2);
+}
+
+.author-verify img {
+  width: 72px;
+  height: auto;
+  flex: none;
+  margin: 0;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.author-verify p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
+.author-verify strong {
+  color: var(--ink-2);
+}
+
+@media (max-width: 480px) {
+  .author-verify img { width: 60px; }
 }

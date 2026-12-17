@@ -7,6 +7,14 @@ categories: ["随笔"]
 description: "这几天全网最疯的 AI 编程直播：一个不会写代码的顶流主播，靠一张嘴把 AI 使唤了一周——电脑干重启、账单烧到 8,215 美元、半个硅谷跑来连麦，还顺手把外网论坛的「xQc 提示词大全」刷出了圈。"
 ---
 
+<div class="author-verify">
+  <img src="/blog/xqc-rage-coding/author-face.png" width="84" height="90" alt="站长表情包">
+  <div>
+    <p><strong>关于作者</strong></p>
+    <p>一个在宿舍对着终端报错的工科大学生，平时折腾 STM32、服务器和 AI Agent。本文原创，认准这张脸。</p>
+  </div>
+</div>
+
 我作为一个每天在宿舍对着终端报错怀疑人生的工科大学生，以前一直觉得 AI 编程是门玄学里的精细活——你得写架构文档，得管好上下文，得像伺候甲方一样客客气气地写 prompt，生怕模型一个不高兴给你吐一坨跑不通的依赖。
 
 结果 2026 年 12 月，整个 AI 编程圈最炸裂的男人，根本不是什么硅谷 10x 工程师。
@@ -36,7 +44,7 @@ description: "这几天全网最疯的 AI 编程直播：一个不会写代码�
 
 | 咒语 | 直译 | 名场面 |
 |---|---|---|
-| Swarm / Spawn the swarms until they break | 开蜂群 / 拉到崩为止 | 53 个子代理同时冲，电脑当场蓝屏 |
+| Swarm / Spawn the swarms until they break | 开蜂群 / 拉到崩为止 | 53 个子代理同时冲，电脑当场干重启 |
 | Mega cook / Let Claude cook | 疯狂开锅 / 让 Claude 发挥 | 冲 AI 吼「给车 mega cook 一下」：少废话，给我往死里做 |
 | Zerg / Zerg it | 虫海战术 | 嫌 swarm 不够劲，自创的十倍爆兵暗语 |
 | Rage-prompting | 咆哮式提示 | 拍着桌子骂 AI 干活，外媒给他这套路数起的名 |
@@ -59,6 +67,11 @@ description: "这几天全网最疯的 AI 编程直播：一个不会写代码�
 > "Stop thinking and start doing, man. You need to execute the code. That's your job. My job is to write slop prompt."
 
 翻译一下就是：少搁那儿瞎琢磨了兄弟，干活！执行代码是你的工作，我的工作就是写电子泔水提示词！
+
+<figure class="shot-figure shot-figure--meme">
+  <img width="500" height="500" src="/blog/xqc-rage-coding/vibe-vs-slave.jpg" alt="上下对比梗图：上面微笑男子配文 vibe coding，下面 xQc 红脸张嘴怒吼 SWARM IT 配文 slave coding" loading="lazy">
+  <figcaption>别人 vibe coding，他 slave coding。（imgflip）</figcaption>
+</figure>
 
 偶尔看 AI 磨蹭，直接一句「Everybody back to work before I get really mad.」——趁我真发火之前，都给我滚回去干活！
 
@@ -104,7 +117,17 @@ description: "这几天全网最疯的 AI 编程直播：一个不会写代码�
 
 手里攥着海量 token，身边站着 Claude 和它的一众门徒，觉得自己天下无敌，像交响乐团指挥家一样；明知道自己在无用提示词上乱花钱，但就是停不下来，每次开「SWARM」都像派大军上战场——**为什么这么爽啊？！**
 
+<figure class="shot-figure shot-figure--slim">
+  <img width="640" height="962" src="/blog/xqc-rage-coding/tweet-1211.jpg" alt="xQc 12 月 11 日推文的中文翻译截图：觉得自己像管弦乐队的指挥，配一张指挥家动图，显示 1.1M 次浏览、28K 赞" loading="lazy">
+  <figcaption>12 月 11 日的原推中文机翻截图，还配了张指挥家动图。（X / @xQc）</figcaption>
+</figure>
+
 恰巧就在同一天，**GPT-6.3 Astra** 发布了。新的弹药库，精准空投到了哥布林的脸上。
+
+<figure class="shot-figure shot-figure--meme">
+  <img width="813" height="610" src="/blog/xqc-rage-coding/astra-chimp.jpg" alt="网友梗图：标着 XQC 的黑猩猩伸手接过标着 GPT 6.3 ASTRA 的步枪" loading="lazy">
+  <figcaption>新枪到手。（网友梗图）</figcaption>
+</figure>
 
 ### 12 月 12 日：烧掉 8,215 美元，眼睛都不眨
 
@@ -137,15 +160,35 @@ description: "这几天全网最疯的 AI 编程直播：一个不会写代码�
 {{< bili bvid="BV1byU3zQEh1" caption="B 站切片 · xQc 穿上自己做的动捕服，开始录制动作捕捉了！（9.5 万播放）" >}}
 
 <figure class="shot-figure">
-  <img width="1200" height="675" src="/blog/xqc-rage-coding/mocap-suit.jpg" alt="xQc 穿着贴满绿色标记点的黑色动捕服" loading="lazy">
-  <figcaption>浑身绿点的动捕服本体。（截图：B 站切片 BV1byU3zQEh1）</figcaption>
+  <video width="480" height="270" autoplay loop muted playsinline preload="metadata" poster="/blog/xqc-rage-coding/mocap-suit-poster.jpg" aria-label="xQc 穿着贴满亮绿色标记点的黑色紧身动捕服，在卧室里对着镜头摆格斗架势、蹲伏、转身">
+    <source src="/blog/xqc-rage-coding/mocap-suit.mp4" type="video/mp4">
+  </video>
+  <figcaption>浑身绿点的动捕服，原地开工：摆架势、蹲伏、转身，一套连招自己上。（切片：B 站 @Lin观世界）</figcaption>
 </figure>
-
-同一天，他在一场 8 小时的 UE5 直播里一口气起了 **9 个游戏原型**。
 
 <figure class="shot-figure">
   <img width="1200" height="675" src="/blog/xqc-rage-coding/mocap-fall.jpg" alt="xQc 演示倒地动作，向后倒在床上" loading="lazy">
   <figcaption>「倒地，向后倒，再来一个。」——肉身动捕现场。（截图：B 站切片 BV1iqCDzwEL4）</figcaption>
+</figure>
+
+演完倒地还不够，给骑士设计出招和收剑动作，他干脆在卧室里真人上阵，对着镜头反复比划：
+
+<figure class="shot-figure">
+  <video width="480" height="270" autoplay loop muted playsinline preload="metadata" poster="/blog/xqc-rage-coding/sword-mocap-poster.jpg" aria-label="xQc 在卧室里双手握着一把长剑状的道具，对着镜头反复演示挥砍和收剑入鞘">
+    <source src="/blog/xqc-rage-coding/sword-mocap.mp4" type="video/mp4">
+  </video>
+  <figcaption>「我想让他做这个动作，然后收剑入鞘。」——招式现演现录。（切片：B 站）</figcaption>
+</figure>
+
+同一天，他在一场 8 小时的 UE5 直播里一口气起了 **9 个游戏原型**。
+
+前面又是满地打滚、又是穿动捕服录动作，AI 搓出来的成品到底长什么样？看这段中世纪剑斗实机——雪地伐木场里两个骑士举着剑盾互砍，把对手打倒还会弹出 `KNOCKOUT!`，字幕里他已经在惦记「准备飞踢他」：
+
+<figure class="shot-figure">
+  <video width="480" height="270" autoplay loop muted playsinline preload="metadata" poster="/blog/xqc-rage-coding/game-duel-knockout-poster.jpg" aria-label="xQc 用 AI 制作的中世纪剑斗游戏实机画面：雪地伐木场里两名骑士手持剑盾交锋，对手倒地时弹出 KNOCKOUT! 字幕">
+    <source src="/blog/xqc-rage-coding/game-duel-knockout.mp4" type="video/mp4">
+  </video>
+  <figcaption>实机跑起来长这样：雪地伐木场里两个骑士剑盾互砍，打倒对手弹出 KNOCKOUT!，还带个收尾动作。（切片：B 站）</figcaption>
 </figure>
 
 干活归干活，他的「赛博老板」作风也拉满到极致。他还搞过一场盲测，让两个工具各做 5 个箱子模型、不贴标签让他挑，结果赢的是 Astra，当场「晋升主力队」。他还故意假夸过另一家一句「just to see and test you」——就为了钓鱼测试你！
@@ -211,6 +254,38 @@ description: "这几天全网最疯的 AI 编程直播：一个不会写代码�
 - **翻车本来就是节目效果的一部分**。8 小时起 9 个 UE5 原型，滑雪那个直接删成白板，主播翻车了观众刷满屏哈哈哈，你写项目翻车了只有甲方和导师找你谈心。
 - **咆哮到底有没有用，根本没定论**。关于对大模型凶一点还是客气一点效果更好，各家研究的结论本来就不一，别把直播效果当成科学定律。
 
+说白了，外网早就把这股上头劲儿总结明白了——拿 token 抽卡，本质上和拉老虎机没多大区别：
+
+<figure class="shot-figure">
+  <img width="700" height="832" src="/blog/xqc-rage-coding/slot-vs-vibe.jpg" alt="中文对照梗图《老虎机 vs. Vibe coding》：左边老虎机、右边 AI 编程，七行逐条对比，从买筹码对买 tokens 到赌场总是赢家对 Claude 总是赢家" loading="lazy">
+  <figcaption>老虎机 vs. Vibe coding——不管你怎么转，庄家和 Claude 总是赢家。（网友梗图）</figcaption>
+</figure>
+
+「能玩」到底是个什么水平？看他用 AI 搓出来的这款《60 秒》式车内生存管理游戏就明白了：饥饿口渴、精力条、食物和水的分发栏一应俱全——
+
+<figure class="shot-figure">
+  <img width="1600" height="739" src="/blog/xqc-rage-coding/game-60sec.jpg" alt="xQc 用 AI 搓出来的《60 秒》式车内生存管理游戏截图：三个角色 Leo、June、You 和一只橘猫都标着 Hungry / Thirsty 和精力值，底部是 Food / Water 分发栏" loading="lazy">
+  <figcaption>「为啥这么做？因为《60 秒》就是这种玩法，你们知道《60 秒》吧」——车里四个活物，发吃的、发水、回车发完。（截图：B 站切片）</figcaption>
+</figure>
+
+除了车内发物资，他还用 AI 搓了个第一人称限时搜刮的实机——倒计时一响，手里拎着管钳和螺丝盒满场翻油桶、搬物资：
+
+<figure class="shot-figure">
+  <video width="486" height="270" autoplay loop muted playsinline preload="metadata" poster="/blog/xqc-rage-coding/rooftop-escape-poster.jpg" aria-label="xQc 用 AI 制作的第一人称游戏实机：顶部倒计时从 00:35 往下走，角色手持管钳和 M12 螺丝盒，在车库场景里搬运油桶和箱子">
+    <source src="/blog/xqc-rage-coding/rooftop-escape.mp4" type="video/mp4">
+  </video>
+  <figcaption>第一人称限时搜刮实机，任务栏写着 Rooftop Escape，连他自己都嘀咕「像是个悲伤音乐游戏」。（切片：B 站）</figcaption>
+</figure>
+
+连第三人称乒乓球对战也让他用 AI 搓出来了，发球、扣杀、削球、冲刺键位一应俱全，能直接跟 CPU 对抽：
+
+<figure class="shot-figure">
+  <video width="480" height="270" autoplay loop muted playsinline preload="metadata" poster="/blog/xqc-rage-coding/pingpong-game-poster.jpg" aria-label="xQc 用 AI 搓的第三人称乒乓球游戏实机：黑红配色球台，白发角色手持红拍与 CPU 对打，底部显示 Smash、Cut、Slice、SERVE、DASH 和 PERFECT 等按键与判定提示">
+    <source src="/blog/xqc-rage-coding/pingpong-game.mp4" type="video/mp4">
+  </video>
+  <figcaption>用 AI 搓出来的乒乓球对战实机，扣杀、削球、冲刺和 `PERFECT` 判定都跑通了。（切片：B 站）</figcaption>
+</figure>
+
 <figure class="shot-figure shot-figure--meme">
   <img width="1200" height="675" src="/blog/xqc-rage-coding/meme-despair.jpg" alt="xQc 笑脸变成黑白绝望脸" loading="lazy">
   <figcaption>泼完冷水，当场 despair。（Know Your Meme）</figcaption>
@@ -227,6 +302,8 @@ description: "这几天全网最疯的 AI 编程直播：一个不会写代码�
 至于把大白话整理成规范需求、拆解步骤、写代码？那是 AI 的活儿。
 
 我的工作，本来就只是把想法丢出去——哪怕它听起来像一句 slop prompt。
+
+> **系列预告**：xQc 拿 AI 搓游戏这出大戏还没完，后面他再整新活我接着写——这篇算系列第一篇，博客 2 已经在路上了。
 
 ## 参考来源
 
