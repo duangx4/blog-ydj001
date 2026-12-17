@@ -137,15 +137,26 @@ description: "这几天全网最疯的 AI 编程直播：一个不会写代码�
 {{< bili bvid="BV1byU3zQEh1" caption="B 站切片 · xQc 穿上自己做的动捕服，开始录制动作捕捉了！（9.5 万播放）" >}}
 
 <figure class="shot-figure">
-  <img width="1200" height="675" src="/blog/xqc-rage-coding/mocap-suit.jpg" alt="xQc 穿着贴满绿色标记点的黑色动捕服" loading="lazy">
-  <figcaption>浑身绿点的动捕服本体。（截图：B 站切片 BV1byU3zQEh1）</figcaption>
+  <video width="480" height="270" autoplay loop muted playsinline preload="metadata" poster="/blog/xqc-rage-coding/mocap-suit-poster.jpg" aria-label="xQc 穿着贴满亮绿色标记点的黑色紧身动捕服，在卧室里对着镜头摆格斗架势、蹲伏、转身">
+    <source src="/blog/xqc-rage-coding/mocap-suit.mp4" type="video/mp4">
+  </video>
+  <figcaption>浑身绿点的动捕服，原地开工：摆架势、蹲伏、转身，一套连招自己上。（切片：B 站 @Lin观世界）</figcaption>
 </figure>
-
-同一天，他在一场 8 小时的 UE5 直播里一口气起了 **9 个游戏原型**。
 
 <figure class="shot-figure">
   <img width="1200" height="675" src="/blog/xqc-rage-coding/mocap-fall.jpg" alt="xQc 演示倒地动作，向后倒在床上" loading="lazy">
   <figcaption>「倒地，向后倒，再来一个。」——肉身动捕现场。（截图：B 站切片 BV1iqCDzwEL4）</figcaption>
+</figure>
+
+同一天，他在一场 8 小时的 UE5 直播里一口气起了 **9 个游戏原型**。
+
+前面又是满地打滚、又是穿动捕服录动作，AI 搓出来的成品到底长什么样？看这段中世纪剑斗实机——雪地伐木场里两个骑士举着剑盾互砍，把对手打倒还会弹出 `KNOCKOUT!`，字幕里他已经在惦记「准备飞踢他」：
+
+<figure class="shot-figure">
+  <video width="480" height="270" autoplay loop muted playsinline preload="metadata" poster="/blog/xqc-rage-coding/game-duel-knockout-poster.jpg" aria-label="xQc 用 AI 制作的中世纪剑斗游戏实机画面：雪地伐木场里两名骑士手持剑盾交锋，对手倒地时弹出 KNOCKOUT! 字幕">
+    <source src="/blog/xqc-rage-coding/game-duel-knockout.mp4" type="video/mp4">
+  </video>
+  <figcaption>实机跑起来长这样：雪地伐木场里两个骑士剑盾互砍，打倒对手弹出 KNOCKOUT!，还带个收尾动作。（切片：B 站）</figcaption>
 </figure>
 
 干活归干活，他的「赛博老板」作风也拉满到极致。他还搞过一场盲测，让两个工具各做 5 个箱子模型、不贴标签让他挑，结果赢的是 Astra，当场「晋升主力队」。他还故意假夸过另一家一句「just to see and test you」——就为了钓鱼测试你！
@@ -210,6 +221,13 @@ description: "这几天全网最疯的 AI 编程直播：一个不会写代码�
 - **烧的是真金白银，不是欢乐豆**。8,215 美元仅仅是 Claude 那边的额外用量，更别提他随口就要充十万美元的底气；至于后面 128 并发随便造的「无限额度」，那是 OpenAI 愿意给顶流主播开的绿色通道。普通学生和打工人这么玩，半小时就能把生活费烧穿。
 - **翻车本来就是节目效果的一部分**。8 小时起 9 个 UE5 原型，滑雪那个直接删成白板，主播翻车了观众刷满屏哈哈哈，你写项目翻车了只有甲方和导师找你谈心。
 - **咆哮到底有没有用，根本没定论**。关于对大模型凶一点还是客气一点效果更好，各家研究的结论本来就不一，别把直播效果当成科学定律。
+
+「能玩」到底是个什么水平？看他直播里这款《60 秒》式车内生存管理游戏就明白了：饥饿口渴、精力条、食物和水的分发栏一应俱全——
+
+<figure class="shot-figure">
+  <img width="1600" height="739" src="/blog/xqc-rage-coding/game-60sec.jpg" alt="xQc 直播画面：车内生存管理游戏，三个角色 Leo、June、You 和一只橘猫都标着 Hungry / Thirsty 和精力值，底部是 Food / Water 分发栏" loading="lazy">
+  <figcaption>「为啥这么做？因为《60 秒》就是这种玩法，你们知道《60 秒》吧」——车里四个活物，发吃的、发水、回车发完。（截图：B 站切片）</figcaption>
+</figure>
 
 <figure class="shot-figure shot-figure--meme">
   <img width="1200" height="675" src="/blog/xqc-rage-coding/meme-despair.jpg" alt="xQc 笑脸变成黑白绝望脸" loading="lazy">
